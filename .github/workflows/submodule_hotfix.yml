@@ -20,9 +20,14 @@ on:
         description: 'The commit in current repository the tag refers to'
         required: false
 
+permissions:
+  contents: read
+
 jobs:
   submodule_update_hotfix:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Check input for retagging
