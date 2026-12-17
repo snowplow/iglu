@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Only propose releases that are at least two weeks old: a malicious
+    # release is usually removed within days, so it is never proposed.
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]
